@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cool Company</title>
+    <link rel="stylesheet" href="main.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+</head>
+<body>
+
+<header id="header" class="header">
+    <div class="container">
+        <img src="img/logo.png" alt="logo" class="animate__animated animate__shakeX" />
+        <div class="wrapper">
+            <div class="offer">
+                <h1 class="title animate__animated animate__bounce" id="title">С помощью нас <br> вы сможете создать то, о чем</h1>
+                <span class="title__span">желаете!</span>
+                <p class="offer__text">Наши возможности + опыт позволят Вам достичь огромного успеха. Мы верим в вас! И знаем это все 100%. Вас не остановить!</p>
+                <a href="#" class="btn animate1">Узнать больше...</a>
+            </div>
+            <img src="img/header-img.png" alt="logo" class="animate__animated animate__flipInX" />
+        </div>
+    </div>
+</header>
+
+<section class="expect" id="expect">
+    <div class="container"></div>
+</section>
+
+<h2 style="text-align: center; font-weight: bold; margin-top: 100px;">Что вам необходимо?</h2>
+
+<div class="box1">
+    <div class="block">
+        <img src="img/f3.png" alt="f3" class="f3 animate__animated animate__bounce animate__delay-1s">
+        <h2 class="block_title">Первый блок</h2>
+        <h3 class="block_title_text">Lorem ipsum dolor sit amet consectetur</h3>
+        <h4 class="block_title_text1">adipisicing elit.</h4>
+    </div>
+    <div class="block">
+        <img src="img/f4.png" alt="f4" class="f3 animate__animated animate__heartBeat animate__infinite">
+        <h2 class="block_title">Второй блок</h2>
+        <h3 class="block_title_text">Lorem ipsum dolor sit amet consectetur</h3>
+        <h4 class="block_title_text1">adipisicing elit!</h4>
+    </div>
+    <div class="block">
+        <img src="img/f5.png" alt="f5" class="f3">
+        <h2 class="block_title">Третий блок</h2>
+        <h3 class="block_title_text">Lorem ipsum dolor sit amet consectetur</h3>
+        <h4 class="block_title_text1">adipisicing elit?</h4>
+    </div>
+</div>
+
+<header id="header1" class="header1">
+    <div class="container">
+        <section class="container_block">
+            <div class="headline">
+                <h2 class="headline-title1">Форма заказа обратного звонка</h2>
+            </div>
+            <br>
+            <div class="container3">
+                <form id="callbackForm" action="#" method="post">
+                    <input type="email" name="email" id="email" placeholder="Введите свой E-mail" required>
+                    <input type="tel" name="phone" id="phone" placeholder="Телефон" required pattern="[\+\d\s\-\(\)]+" title="Введите номер телефона (цифры, +, пробелы, скобки, дефис)">
+                    <input type="text" name="subject" id="subject" placeholder="Какая тема вас интересует?" required>
+                    <button type="submit" name="submit" id="submit" class="submit-btn">Отправить вопрос!</button>
+                </form>
+            </div>
+        </section>
+    </div>
+</header>
+
+<section class="calm-form-section">
+    <div class="container">
+        <h2 class="calm-title">📅 Запись на консультацию</h2>
+        <form id="consultCalmForm" class="calm-form">
+            <div class="calm-group">
+                <input type="text" id="calmName" placeholder="Ваше имя" class="calm-input">
+                <div class="calm-error" id="calmNameError"></div>
+            </div>
+            <div class="calm-group">
+                <input type="email" id="calmEmail" placeholder="Email" class="calm-input">
+                <div class="calm-error" id="calmEmailError"></div>
+            </div>
+            <div class="calm-group">
+                <input type="tel" id="calmPhone" placeholder="Телефон" class="calm-input">
+                <div class="calm-error" id="calmPhoneError"></div>
+            </div>
+            <div class="calm-group">
+                <select id="calmTopic" class="calm-select">
+                    <option value="">-- Тема консультации --</option>
+                    <option value="Юридическая">Юридическая</option>
+                    <option value="IT / Техническая">IT / Техническая</option>
+                    <option value="Бизнес-консультация">Бизнес-консультация</option>
+                    <option value="Карьерный коучинг">Карьерный коучинг</option>
+                </select>
+                <div class="calm-error" id="calmTopicError"></div>
+            </div>
+            <div class="calm-group">
+                <input type="date" id="calmDate" class="calm-input">
+                <div class="calm-error" id="calmDateError"></div>
+            </div>
+            <button type="submit" class="calm-btn">Записаться</button>
+        </form>
+    </div>
+</section>
+
+<footer id="header2" class="header2">
+    <div class="container">
+        <section class="container_block">
+            <div class="headline">
+                <h2 class="headline-title2">© Все на этом сайте защищено!</h2>
+            </div>
+        </section>
+    </div>
+</footer>
+
+<script>
+    (function() {
+        const form = document.getElementById('consultCalmForm');
+        
+        const fields = {
+            name: {
+                input: document.getElementById('calmName'),
+                error: document.getElementById('calmNameError'),
+                validate: (val) => val.trim() === '' ? 'Введите имя' : ''
+            },
+            email: {
+                input: document.getElementById('calmEmail'),
+                error: document.getElementById('calmEmailError'),
+                validate: (val) => {
+                    if (val.trim() === '') return 'Введите email';
+                    if (!val.includes('@')) return 'Email должен содержать @';
+                    return '';
+                }
+            },
+            phone: {
+                input: document.getElementById('calmPhone'),
+                error: document.getElementById('calmPhoneError'),
+                validate: (val) => {
+                    if (val.trim() === '') return 'Введите телефон';
+                    const phoneRegex = /^\+?\d{10,15}$/;
+                    if (!phoneRegex.test(val.trim())) return '10–15 цифр, может начинаться с +';
+                    return '';
+                }
+            },
+            topic: {
+                input: document.getElementById('calmTopic'),
+                error: document.getElementById('calmTopicError'),
+                validate: (val) => val === '' ? 'Выберите тему' : ''
+            },
+            date: {
+                input: document.getElementById('calmDate'),
+                error: document.getElementById('calmDateError'),
+                validate: (val) => val === '' ? 'Выберите дату' : ''
+            }
+        };
+
+        function validateField(key) {
+            const field = fields[key];
+            const err = field.validate(field.input.value);
+            field.error.textContent = err;
+            if (err) {
+                field.input.classList.add('error-input');
+                return false;
+            } else {
+                field.input.classList.remove('error-input');
+                return true;
+            }
+        }
+
+        function validateForm() {
+            let ok = true;
+            for (let k in fields) if (!validateField(k)) ok = false;
+            return ok;
+        }
+
+        function clearErrors() {
+            for (let k in fields) {
+                fields[k].error.textContent = '';
+                fields[k].input.classList.remove('error-input');
+            }
+        }
+
+        for (let k in fields) {
+            const inp = fields[k].input;
+            const ev = (inp.tagName === 'SELECT') ? 'change' : 'input';
+            inp.addEventListener(ev, () => validateField(k));
+        }
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            clearErrors();
+            if (validateForm()) {
+                alert(`✅ Запись оформлена!\nИмя: ${fields.name.input.value.trim()}\nEmail: ${fields.email.input.value.trim()}\nТелефон: ${fields.phone.input.value.trim()}\nТема: ${fields.topic.input.value}\nДата: ${fields.date.input.value}`);
+            }
+        });
+    })();
+</script>
+
+</body>
+</html>
